@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 // Helper function to show errors in an alert dialog
 void _showErrorDialog(BuildContext context, String message) {
@@ -90,7 +91,7 @@ void showAddDeviceDialog(BuildContext context) {
                 return;
               }
 
-              final url = Uri.parse("http://13.203.214.225:3000/add-data");
+              final url = Uri.parse("$apiBaseUrl/add-data");
 
               final body = {
                 "macAddress": mac,

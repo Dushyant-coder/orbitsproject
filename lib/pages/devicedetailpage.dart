@@ -3,6 +3,7 @@ import 'dart:async'; // Add this import for Timer
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../utils/error_logger.dart'; // Make sure this path is correct
+import 'package:orbitsproject/config.dart';
 
 class DeviceDetailPage extends StatefulWidget {
   final String deviceId;
@@ -46,7 +47,7 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
 
   Future<void> fetchDeviceData() async {
     setState(() => isLoading = true);
-    final url = Uri.parse('http://13.203.214.225:3000/find');
+    final url = Uri.parse('$apiBaseUrl/find');
 
     try {
       final response = await http.post(
@@ -86,11 +87,13 @@ class _DeviceDetailPageState extends State<DeviceDetailPage> {
     if (deviceData == null) return;
 
     final currentStatus = deviceData!['Status'];
-    final newStatus = currentStatus == 1 ? 0 : 1;
+    // The server expects the status the device has now and switches it to the
+    // opposite: 1 turns a running device off, 0 turns a stopped device on.
+    final statusBeforeChange = currentStatus == 1 ? 1 : 0;
 
-    final urlChange = Uri.parse('http://13.203.214.225:3000/change');
-    final urlRelayChange = Uri.parse('http://13.203.214.225:3000/relayChange');
-    final body = jsonEncode({'st': newStatus, 'id': widget.deviceId});
+    final urlChange = Uri.parse('$apiBaseUrl/change');
+    final urlRelayChange = Uri.parse('$apiBaseUrl/relayChange');
+    final body = jsonEncode({'st': statusBeforeChange, 'id': widget.deviceId});
 
     try {
       // First call the /change API

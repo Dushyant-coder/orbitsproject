@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'dart:convert';
 import '../utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 // Helper function to show errors in an alert dialog
 void _showErrorDialog(BuildContext context, String message) {
@@ -56,7 +57,7 @@ class _EditDeviceDialogState extends State<EditDeviceDialog> {
     }
 
     setState(() => loading = true);
-    final url = Uri.parse('http://13.203.214.225:3000/devicecheck');
+    final url = Uri.parse('$apiBaseUrl/devicecheck');
 
     try {
       final response = await http.post(
@@ -126,7 +127,7 @@ class _EditDeviceDialogState extends State<EditDeviceDialog> {
       return;
     }
 
-    final url = Uri.parse('http://13.203.214.225:3000/add-data');
+    final url = Uri.parse('$apiBaseUrl/add-data');
 
     try {
       final response = await http.post(
