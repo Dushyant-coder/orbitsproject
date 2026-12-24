@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 void showAddUserDialog(BuildContext context) {
   TextEditingController usernameController = TextEditingController();
@@ -159,7 +160,7 @@ void showAddUserDialog(BuildContext context) {
 
                   try {
                     final response = await http.post(
-                      Uri.parse("http://13.203.214.225:3000/add2"),
+                      Uri.parse("$apiBaseUrl/add2"),
                       headers: {"Content-Type": "application/json"},
                       body: jsonEncode(body),
                     );

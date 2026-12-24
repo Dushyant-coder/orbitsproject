@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import '../utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 void showDeleteDeviceDialog(BuildContext context) {
   TextEditingController macController = TextEditingController();
@@ -37,7 +38,7 @@ void showDeleteDeviceDialog(BuildContext context) {
                     }
 
                     final url = Uri.parse(
-                      "http://13.203.214.225:3000/delete-device",
+                      "$apiBaseUrl/delete-device",
                     );
 
                     try {

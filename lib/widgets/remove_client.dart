@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:http/http.dart' as http;
 import 'package:orbitsproject/utils/error_logger.dart'; // 👈 Import your logger
+import 'package:orbitsproject/config.dart';
 
 void showRemoveClientDialog(BuildContext context) {
   TextEditingController usernameController = TextEditingController();
@@ -38,7 +39,7 @@ void showRemoveClientDialog(BuildContext context) {
                   }
 
                   final url = Uri.parse(
-                    "http://13.203.214.225:3000/delete-client",
+                    "$apiBaseUrl/delete-client",
                   );
 
                   try {

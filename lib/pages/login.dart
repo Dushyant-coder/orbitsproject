@@ -4,6 +4,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:orbitsproject/pages/dashboard.dart';
 import '../utils/error_logger.dart'; // ✅ Import your error logger
+import 'package:orbitsproject/config.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -19,7 +20,7 @@ class _LoginPageState extends State<LoginPage> {
   String selectedRole = 'client'; // Default selection
 
   Future<void> loginUser() async {
-    final String apiUrl = "http://13.203.214.225:3000/login";
+    final String apiUrl = "$apiBaseUrl/login";
 
     final Map<String, dynamic> requestBody = {
       "flag": selectedRole,

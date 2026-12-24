@@ -1,6 +1,6 @@
 // Keep all your imports as you already have them
 import 'package:flutter/material.dart';
-import 'package:orbitsproject/pages/DeviceDetailPage.dart';
+import 'package:orbitsproject/pages/devicedetailpage.dart';
 import 'package:orbitsproject/widgets/CustomAppBar.dart';
 import 'package:orbitsproject/widgets/app_drawer.dart';
 import 'package:orbitsproject/widgets/device_card.dart';
@@ -9,6 +9,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import 'package:http/http.dart' as http;
 import 'package:orbitsproject/utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 class DashboardPage extends StatefulWidget {
   DashboardPage({super.key});
@@ -45,7 +46,7 @@ class _DashboardPageState extends State<DashboardPage> {
     setState(() => isLoading = true);
 
     try {
-      final getNameUrl = Uri.parse('http://13.203.214.225:3000/get-name');
+      final getNameUrl = Uri.parse('$apiBaseUrl/get-name');
       final getNameResponse = await http.post(
         getNameUrl,
         body: jsonEncode({"username": username, "password": password}),
@@ -70,7 +71,7 @@ class _DashboardPageState extends State<DashboardPage> {
           requestBody["cs"] = getNameData["name"] ?? "";
         }
 
-        final deviceUrl = Uri.parse('http://13.203.214.225:3000/device-select');
+        final deviceUrl = Uri.parse('$apiBaseUrl/device-select');
         final deviceResponse = await http.post(
           deviceUrl,
           body: jsonEncode(requestBody),

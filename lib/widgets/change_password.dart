@@ -3,6 +3,7 @@ import 'package:http/http.dart' as http;
 import 'dart:convert';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../utils/error_logger.dart';
+import 'package:orbitsproject/config.dart';
 
 void showChangePasswordDialog(BuildContext context) {
   TextEditingController passwordController = TextEditingController();
@@ -70,7 +71,7 @@ void showChangePasswordDialog(BuildContext context) {
 
               try {
                 final response = await http.post(
-                  Uri.parse('http://13.203.214.225:3000/change-password'),
+                  Uri.parse('$apiBaseUrl/change-password'),
                   headers: {"Content-Type": "application/json"},
                   body: jsonEncode({
                     "username": username,
